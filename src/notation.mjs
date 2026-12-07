@@ -92,10 +92,7 @@ export function notation({ week, subtasks, labels = {}, planned = [], planMode =
   const nextTo = addDays(days[0], 11);
   const next = list
     .filter((f) => f.start && f.due && f.start <= nextTo && (f.done && f.doneDate ? reportDate(f.doneDate) : f.due) >= nextFrom)
-    .map((f) => {
-      const label = featureLabel(f);
-      return { kind: f.due <= nextTo ? 'due' : 'progress', text: f.due <= nextTo ? `[완료] ${label}` : label, strike: false, key: f.key };
-    });
+    .map((f) => ({ kind: 'progress', text: featureLabel(f), strike: false, key: f.key }));
   const nextOpen = workdays(nextFrom, nextTo, holidays);
   for (const line of fixedLines) {
     if (typeof line !== 'string' && nextOpen.some((d) => fixedText(line, d))) next.push(fixedEntry(line.text));

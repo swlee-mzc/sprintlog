@@ -64,7 +64,7 @@ test('notation: 진행·완료 예정·고정 문구·차주 계획', () => {
   assert.deepEqual(out.cells['2026-11-12'].map((e) => e.text), ['반복 업무']);
   assert.deepEqual(out.next, []);
   const later = notation({ week: '2026-11-09', subtasks: [st('PROJ-2', { startDate: '2026-11-12', dueDate: '2026-11-17', originalDueDate: '2026-11-17' })], labels: { 'PROJ-1': '기능 A' } });
-  assert.deepEqual(later.next.map((e) => e.text), ['[완료] 기능 A']);
+  assert.deepEqual(later.next, [{ kind: 'progress', text: '기능 A', strike: false, key: 'PROJ-1' }]);
 });
 
 test('고정 문구: 기간을 주면 그 근무일에만 완료 표기 없이 들어가고, 다음 주에 걸치면 차주 계획에도 들어간다', () => {
